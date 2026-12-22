@@ -14,7 +14,7 @@ pipeline {
 
     triggers {
         pollSCM('H/5 * * * *')
-        cron('0 0 * * *')
+        cron('55 19 * * *')
     }
 
     stages {
