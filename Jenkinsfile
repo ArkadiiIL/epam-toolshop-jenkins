@@ -1,5 +1,5 @@
 pipeline {
-    agent any
+    agent { label 'slave' }
 
     tools {
         jdk 'jdk-21'
@@ -10,6 +10,11 @@ pipeline {
         choice(name: 'BROWSER', choices: ['chrome', 'firefox', 'edge'], description: 'Browser to run tests in')
         choice(name: 'ENVIRONMENT', choices: ['dev', 'qa'], description: 'Test data environment')
         choice(name: 'SUITE', choices: ['regression', 'smoke'], description: 'TestNG suite')
+    }
+
+    triggers {
+        pollSCM('H/5 * * * *')
+        cron('0 0 * * *')
     }
 
     stages {
